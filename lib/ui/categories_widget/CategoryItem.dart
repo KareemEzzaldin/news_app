@@ -6,7 +6,7 @@ import 'package:news_app/model/CategoryModel.dart';
 class CategoryItem extends StatelessWidget {
   final CategoryModel categoryModel;
   final int index;
-  final Function onPress;
+  final void Function(String) onPress;
   CategoryItem({super.key, required this.categoryModel, required this.index, required this.onPress});
 
   @override
@@ -14,7 +14,7 @@ class CategoryItem extends StatelessWidget {
     return InkWell(
       onTap: () {
         //Show Category Details Widget
-        onPress();
+        onPress(categoryModel.id);
       },
       child: Container(
         decoration: BoxDecoration(

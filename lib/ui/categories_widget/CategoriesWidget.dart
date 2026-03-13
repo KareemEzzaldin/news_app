@@ -4,7 +4,7 @@ import 'package:news_app/model/CategoryModel.dart';
 import 'package:news_app/ui/categories_widget/CategoryItem.dart';
 
 class CategoriesWidget extends StatelessWidget {
-  void Function() onPress;
+  void Function(String category) onPress;
   CategoriesWidget({super.key, required this.onPress});
 
   @override
@@ -13,10 +13,13 @@ class CategoriesWidget extends StatelessWidget {
       padding: REdgeInsets.all(36),
       child: Column(
         children: [
-          Text(
-            """Pick your category 
+          Align(
+            alignment: AlignmentGeometry.centerLeft,
+            child: Text(
+              """Pick your category 
 of interest""",
-            style: Theme.of(context).textTheme.titleSmall,
+              style: Theme.of(context).textTheme.titleSmall,
+            ),
           ),
           SizedBox(height: 29.h),
           Expanded(
